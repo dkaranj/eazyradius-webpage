@@ -52,7 +52,11 @@ require __DIR__ . '/includes/header.php';
     <div class="head"><h2>What we do</h2><p>Internet, cabling, network equipment, security systems and IT services. Choose a service to ask us about it.</p></div>
     <?php foreach (service_groups() as $group): ?>
     <div class="services-grid">
-      <div class="services-head"><h3><?= e($group['name']) ?></h3><p><?= e($group['intro']) ?></p></div>
+      <div class="services-head">
+        <h3><?= e($group['name']) ?></h3><p><?= e($group['intro']) ?></p>
+        <?php $src = service_image($group['image']); ?>
+        <img src="<?= e($src) ?>" alt="<?= e(str_ends_with($src, '.svg') ? $group['alt'] : $group['name']) ?>" width="640" height="480" loading="lazy">
+      </div>
       <ul class="cores">
         <?php $i = 0; foreach ($group['items'] as $title => $desc): ?>
         <li style="--core:<?= e(core_colour($i++)) ?>">

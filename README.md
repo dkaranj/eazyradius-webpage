@@ -20,6 +20,9 @@ PHP 8.1+ with `pdo_mysql`, MariaDB or MySQL, Apache 2.4 with `AllowOverride All`
 
 Enquiries are saved in the `enquiries` table. There is no admin screen and no email notification.
 
+## Photos
+Each service group shows an illustration. To use your own photo instead, add it to `assets/photos/` named `internet`, `fibre`, `network`, `security` or `it` (`.jpg`, `.jpeg`, `.png` or `.webp`, lowercase). Landscape 4:3 works best.
+
 ## Edit
 - Services and plans: `includes/functions.php` (up to 12 services per group have distinct colours)
 - Page text: `index.php`
