@@ -50,8 +50,13 @@ require __DIR__ . '/includes/header.php';
 <section class="section" id="services">
   <div class="wrap">
     <div class="head"><h2>What we do</h2><p>Internet, cabling, network equipment, security systems and IT services. Choose a service to ask us about it.</p></div>
+    <nav class="group-nav" aria-label="Service groups">
+      <?php foreach (service_groups() as $group): ?>
+      <a href="#group-<?= e($group['image']) ?>"><?= e($group['name']) ?></a>
+      <?php endforeach; ?>
+    </nav>
     <?php foreach (service_groups() as $group): ?>
-    <div class="services-grid">
+    <div class="services-grid" id="group-<?= e($group['image']) ?>">
       <div class="services-head">
         <h3><?= e($group['name']) ?></h3><p><?= e($group['intro']) ?></p>
         <?php $src = service_image($group['image']); ?>

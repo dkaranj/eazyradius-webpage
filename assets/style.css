@@ -42,11 +42,17 @@ p{margin:14px 0 0}
 .section{padding:96px 0}
 .tinted{background:var(--paper)}
 .head{max-width:620px;margin-bottom:44px}.head p{color:var(--muted)}
+#services .head{margin-bottom:20px}
+.group-nav{position:sticky;top:77px;z-index:20;display:flex;flex-wrap:wrap;gap:10px;padding:14px 0;margin-bottom:28px;background:#fff;border-bottom:1px solid var(--line)}
+.group-nav a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:2px solid var(--line);border-radius:40px;font-weight:700;white-space:nowrap}
+.group-nav a:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.group-nav a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
 
 /* Services: one cable, split into colour-coded fibre cores */
 .services-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:64px;align-items:start}
 .services-grid+.services-grid{margin-top:64px;padding-top:64px;border-top:2px solid var(--ink)}
-.services-head{position:sticky;top:120px}.services-head h3{font-size:clamp(24px,2.6vw,30px)}.services-head p{color:var(--muted);max-width:22em}
+.services-grid{scroll-margin-top:6px}.group-nav+.services-grid{scroll-margin-top:72px}
+.services-head{position:sticky;top:176px}.services-head h3{font-size:clamp(24px,2.6vw,30px)}.services-head p{color:var(--muted);max-width:22em}
 .services-head img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-top:24px;border-radius:10px}
 .cores{list-style:none;margin:0;padding:0}
 .cores li{position:relative;padding-left:76px}
@@ -111,7 +117,13 @@ dl{margin:34px 0 0}dt{color:var(--muted);font-size:15px}dd{margin:0 0 18px;font-
 .copyright{border-top:1px solid #ffffff22;padding-block:20px 90px;font-size:15px}
 .whatsapp{position:fixed;right:18px;bottom:18px;z-index:25;background:#0b7a46;color:#fff;font-weight:700;padding:12px 20px;border-radius:40px;box-shadow:0 8px 22px #0003}
 
+@media(max-width:1150px){
+  .group-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+  .group-nav a:focus-visible{outline-offset:-5px}
+}
 @media(max-width:960px){
+  .services-grid{scroll-margin-top:22px}.group-nav+.services-grid{scroll-margin-top:66px}
+  html:not(.js) .group-nav{top:0}
   .js .menu-toggle{display:block;min-height:42px;padding:0 16px;font:700 16px var(--body);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px}
   .nav{flex-wrap:wrap;gap:16px;padding-bottom:14px}
   .nav-wrap{flex-wrap:wrap}

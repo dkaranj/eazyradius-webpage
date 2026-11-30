@@ -25,3 +25,19 @@ document.getElementById('coverage-form').addEventListener('submit', event => {
   location.hash = 'contact';
   document.querySelector('.form-card input[name="name"]').focus({ preventScroll: true });
 });
+
+// Highlight the service group currently on screen.
+const groupNav = document.querySelector('.group-nav');
+const groupLinks = [...groupNav.querySelectorAll('a')];
+function markGroup() {
+  const line = groupNav.getBoundingClientRect().bottom + 120;
+  const current = groupLinks.filter(link =>
+    document.querySelector(link.hash).getBoundingClientRect().top < line).pop() || groupLinks[0];
+  if (current.hasAttribute('aria-current')) return;
+  groupLinks.forEach(link => link.removeAttribute('aria-current'));
+  current.setAttribute('aria-current', 'true');
+  // Keep the active button visible when the row scrolls sideways.
+  groupNav.scrollTo({ left: current.offsetLeft - groupLinks[0].offsetLeft });
+}
+addEventListener('scroll', markGroup, { passive: true });
+markGroup();
