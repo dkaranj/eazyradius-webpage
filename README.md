@@ -21,6 +21,6 @@ PHP 8.1+ with `pdo_mysql`, MariaDB or MySQL, Apache 2.4 with `AllowOverride All`
 Enquiries are saved in the `enquiries` table. There is no admin screen and no email notification.
 
 ## Edit
-- Services and plans: `includes/functions.php`
+- Services and plans: `includes/functions.php` (up to 12 services per group have distinct colours)
 - Page text: `index.php`
 - Colours and layout: `assets/style.css`

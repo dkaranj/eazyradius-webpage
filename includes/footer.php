@@ -2,7 +2,7 @@
 <footer class="footer">
   <div class="wrap footer-grid">
     <div><a class="brand brand-light" href="index.php"><img src="assets/favicon.svg" alt="" width="40" height="40"><span><strong>Eazycom</strong><small>Services</small></span></a>
-      <p>Internet and ICT services for homes, businesses and organisations.</p></div>
+      <p>Internet, fibre, cabling and IT services for homes, businesses and organisations.</p></div>
     <nav aria-label="Footer"><h2>Explore</h2><a href="#services">Services</a><a href="#plans">Plans</a><a href="#coverage">Coverage</a><a href="#partner">Our partner</a></nav>
     <div><h2>Contact</h2>
       <a href="tel:<?= e(preg_replace('/[^+0-9]/', '', cfg('phone'))) ?>"><?= e(cfg('phone')) ?></a>

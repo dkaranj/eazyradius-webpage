@@ -35,18 +35,40 @@ function csrf_valid(): bool {
     return isset($_POST['csrf'], $_SESSION['csrf']) && is_string($_POST['csrf'])
         && hash_equals($_SESSION['csrf'], $_POST['csrf']);
 }
-/** Services, coloured in fibre-core order: blue, orange, green, brown, slate, white, red, black, yellow. */
-function service_catalog(): array {
+/** Fibre colour code, used in order within each service group (maximum 12 per group). */
+function core_colour(int $i): string {
+    $colours = ['#0a66e8','#f5820d','#1c9e4b','#8a5a2b','#7b8794','#ffffff',
+                '#d7263d','#111111','#f4c20d','#7a3fc4','#e8638f','#0fb5c4'];
+    return $colours[$i % count($colours)];
+}
+function service_groups(): array {
     return [
-        ['core'=>'#0a66e8','title'=>'Home Fibre Internet','desc'=>'Fast connections for streaming, learning, working and everyday browsing.'],
-        ['core'=>'#f5820d','title'=>'Wireless Internet','desc'=>'Broadband over wireless links for areas that fibre does not reach.'],
-        ['core'=>'#1c9e4b','title'=>'Business & Enterprise Internet','desc'=>'Connectivity for offices, shops and growing teams.'],
-        ['core'=>'#8a5a2b','title'=>'Fibre Deployment (FTTH & FTTB)','desc'=>'Fibre rollout, last-mile installation, structured cabling and customer connections.'],
-        ['core'=>'#7b8794','title'=>'Fibre Splicing & Testing','desc'=>'Jointing, termination, fault tracing and testing.'],
-        ['core'=>'#ffffff','title'=>'Network Design & Maintenance','desc'=>'Planning, configuration, troubleshooting and ongoing technical support.'],
-        ['core'=>'#d7263d','title'=>'Wi-Fi & Hotspot Solutions','desc'=>'Managed Wi-Fi and hotspot setups for public and private spaces.'],
-        ['core'=>'#111111','title'=>'Cloud, Hosting & Servers','desc'=>'Hosting and server setup, deployment and maintenance.'],
-        ['core'=>'#f4c20d','title'=>'ICT Consultancy & Support','desc'=>'Technical advice, system setup and IT support for organisations.'],
+        ['name'=>'Internet', 'intro'=>'Connections for homes, businesses and shared spaces.', 'items'=>[
+            'Home Fibre Internet' => 'Fast connections for streaming, learning, working and everyday browsing.',
+            'Wireless Internet' => 'Broadband over wireless links for areas that fibre does not reach.',
+            'Business & Enterprise Internet' => 'Connectivity for offices, shops and growing teams.',
+            'Wi-Fi & Hotspot Solutions' => 'Managed Wi-Fi and hotspot setups for public and private spaces.',
+        ]],
+        ['name'=>'Fibre & cabling', 'intro'=>'We deploy, install, splice, test and repair network cabling.', 'items'=>[
+            'Fibre Deployment (FTTH & FTTB)' => 'Fibre rollout to homes and buildings, including last-mile connections.',
+            'Aerial & Underground Fibre' => 'Pole line, duct and trenched cable installation.',
+            'Cable Rigging' => 'Rigging, pulling, tensioning and securing of network cables.',
+            'Fibre Splicing & Termination' => 'Fusion splicing, joint closures, ODFs and connector termination.',
+            'Fibre Testing & Fault Repair' => 'OTDR and power meter testing, fault tracing and restoration of breaks.',
+            'CAT6 Installation' => 'Structured cabling, data points, termination, labelling and testing.',
+            'Racks, Cabinets & Patch Panels' => 'Mounting, patching and tidy cable management.',
+            'Router, Switch & ONT Installation' => 'Fitting and configuring network equipment at your premises.',
+            'Network Survey & Design' => 'Site surveys, route planning and network layout.',
+            'Network Maintenance' => 'Scheduled checks, troubleshooting, upgrades and repairs.',
+        ]],
+        ['name'=>'IT, cloud & security', 'intro'=>'Protect your data and keep your systems running.', 'items'=>[
+            'Cyber Security' => 'Security assessments, firewall setup, malware removal and system hardening.',
+            'Data Recovery' => 'Recovery of files from damaged, formatted or failing drives and memory devices.',
+            'Cloud Computing' => 'Cloud setup, migration and management for files, email and applications.',
+            'Data Backup & Disaster Recovery' => 'Backup planning and setup, so you can restore after a failure.',
+            'Hosting & Servers' => 'Web hosting and server setup, deployment and maintenance.',
+            'ICT Consultancy & Support' => 'Technical advice, system setup and IT support for organisations.',
+        ]],
     ];
 }
 function packages(): array {
@@ -58,8 +80,9 @@ function packages(): array {
     ];
 }
 function enquiry_topics(): array {
-    return [
-        'Services' => array_column(service_catalog(), 'title'),
+    $topics = [];
+    foreach (service_groups() as $group) $topics[$group['name']] = array_keys($group['items']);
+    return $topics + [
         'Internet plans' => array_column(packages(), 'name'),
         'Other' => ['Coverage check', 'Partnership', 'Something else'],
     ];

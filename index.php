@@ -40,7 +40,7 @@ require __DIR__ . '/includes/header.php';
   <div class="hero-text">
     <div class="hero-inner">
       <h1>Internet that keeps home and business connected</h1>
-      <p>Eazycom Services provides fibre and wireless internet, builds networks and supports the technology that runs on them.</p>
+      <p>Eazycom Services provides internet, deploys and splices fibre, installs CAT6 cabling, and delivers cyber security, data recovery and cloud services.</p>
       <div class="actions"><a class="btn" href="#coverage">Check your area</a><a class="btn btn-line" href="#services">See our services</a></div>
     </div>
   </div>
@@ -48,22 +48,24 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <section class="section" id="services">
-  <div class="wrap services-grid">
-    <div class="services-head">
-      <h2>What we do</h2>
-      <p>From a single home connection to a full fibre build. Choose a service to ask us about it.</p>
+  <div class="wrap">
+    <div class="head"><h2>What we do</h2><p>Internet, fibre and cabling works, and IT services. Choose a service to ask us about it.</p></div>
+    <?php foreach (service_groups() as $group): ?>
+    <div class="services-grid">
+      <div class="services-head"><h3><?= e($group['name']) ?></h3><p><?= e($group['intro']) ?></p></div>
+      <ul class="cores">
+        <?php $i = 0; foreach ($group['items'] as $title => $desc): ?>
+        <li style="--core:<?= e(core_colour($i++)) ?>">
+          <a href="#contact" data-service="<?= e($title) ?>">
+            <h4><?= e($title) ?></h4>
+            <p><?= e($desc) ?></p>
+            <span class="ask">Enquire</span>
+          </a>
+        </li>
+        <?php endforeach; ?>
+      </ul>
     </div>
-    <ul class="cores">
-      <?php foreach (service_catalog() as $s): ?>
-      <li style="--core:<?= e($s['core']) ?>">
-        <a href="#contact" data-service="<?= e($s['title']) ?>">
-          <h3><?= e($s['title']) ?></h3>
-          <p><?= e($s['desc']) ?></p>
-          <span class="ask">Enquire</span>
-        </a>
-      </li>
-      <?php endforeach; ?>
-    </ul>
+    <?php endforeach; ?>
   </div>
 </section>
 
