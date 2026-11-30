@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1a3f">
-<meta name="description" content="Eazycom Services in Kenya: fibre deployment, cable rigging, splicing, CAT6 installation, internet, cyber security, data recovery and cloud computing.">
+<meta name="description" content="Eazycom Services in Kenya: fibre, CAT6, CCTV, access control, electric fence, MikroTik, hotspot, cyber security and cloud services.">
 <title>Internet, Fibre &amp; ICT Services | <?= e(cfg('site_name','Eazycom Services')) ?></title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

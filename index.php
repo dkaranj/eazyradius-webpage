@@ -40,7 +40,7 @@ require __DIR__ . '/includes/header.php';
   <div class="hero-text">
     <div class="hero-inner">
       <h1>Internet that keeps home and business connected</h1>
-      <p>Eazycom Services provides internet, deploys and splices fibre, installs CAT6 cabling, and delivers cyber security, data recovery and cloud services.</p>
+      <p>Eazycom Services provides internet, deploys fibre and network cabling, installs CCTV and security systems, and delivers IT, cloud and cyber security services.</p>
       <div class="actions"><a class="btn" href="#coverage">Check your area</a><a class="btn btn-line" href="#services">See our services</a></div>
     </div>
   </div>
@@ -49,7 +49,7 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section" id="services">
   <div class="wrap">
-    <div class="head"><h2>What we do</h2><p>Internet, fibre and cabling works, and IT services. Choose a service to ask us about it.</p></div>
+    <div class="head"><h2>What we do</h2><p>Internet, cabling, network equipment, security systems and IT services. Choose a service to ask us about it.</p></div>
     <?php foreach (service_groups() as $group): ?>
     <div class="services-grid">
       <div class="services-head"><h3><?= e($group['name']) ?></h3><p><?= e($group['intro']) ?></p></div>

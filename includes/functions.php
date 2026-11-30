@@ -47,7 +47,7 @@ function service_groups(): array {
             'Home Fibre Internet' => 'Fast connections for streaming, learning, working and everyday browsing.',
             'Wireless Internet' => 'Broadband over wireless links for areas that fibre does not reach.',
             'Business & Enterprise Internet' => 'Connectivity for offices, shops and growing teams.',
-            'Wi-Fi & Hotspot Solutions' => 'Managed Wi-Fi and hotspot setups for public and private spaces.',
+            'Managed Wi-Fi' => 'Wi-Fi setup and management for homes, offices and public spaces.',
         ]],
         ['name'=>'Fibre & cabling', 'intro'=>'We deploy, install, splice, test and repair network cabling.', 'items'=>[
             'Fibre Deployment (FTTH & FTTB)' => 'Fibre rollout to homes and buildings, including last-mile connections.',
@@ -61,7 +61,18 @@ function service_groups(): array {
             'Network Survey & Design' => 'Site surveys, route planning and network layout.',
             'Network Maintenance' => 'Scheduled checks, troubleshooting, upgrades and repairs.',
         ]],
-        ['name'=>'IT, cloud & security', 'intro'=>'Protect your data and keep your systems running.', 'items'=>[
+        ['name'=>'MikroTik, Ubiquiti & hotspots', 'intro'=>'Router configuration, wireless equipment, hotspot rollout and billing.', 'items'=>[
+            'MikroTik Configuration' => 'Router setup, PPPoE, hotspot, bandwidth management, firewall and VPN.',
+            'Ubiquiti Devices' => 'Installation and configuration of access points and wireless links.',
+            'Hotspot Deployment' => 'Site planning, equipment installation and login page setup.',
+            'EazyRadius Billing System' => 'Billing for internet and hotspot services through our partner, EazyRadius.',
+        ]],
+        ['name'=>'Security systems', 'intro'=>'Protect homes, business premises and sites.', 'items'=>[
+            'CCTV Installation' => 'Camera and recorder installation, remote viewing and maintenance.',
+            'Access Control' => 'Card, fingerprint and keypad entry systems for doors and gates.',
+            'Electric Fence' => 'Electric fence installation, energiser setup, alarms and repairs.',
+        ]],
+        ['name'=>'IT, cloud & cyber security', 'intro'=>'Protect your data and keep your systems running.', 'items'=>[
             'Cyber Security' => 'Security assessments, firewall setup, malware removal and system hardening.',
             'Data Recovery' => 'Recovery of files from damaged, formatted or failing drives and memory devices.',
             'Cloud Computing' => 'Cloud setup, migration and management for files, email and applications.',
